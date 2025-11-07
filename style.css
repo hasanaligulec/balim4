@@ -1,0 +1,61 @@
+/* Genel Ayarlar ve Duyarlılık için Sıfırlama */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden; /* Animasyonun taşmasını engeller */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Poppins yerine yaygın bir font seçildi */
+}
+
+/* Canvas Ayarları (Tam Ekran Kaplama) */
+canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #00000033;
+    z-index: 1;
+}
+
+/* Yazı katmanı */
+.text-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #770505; /* Daha belirgin bir kırmızı */
+    font-family: inherit;
+    z-index: 2;
+    /* Metin boyutunu ekran genişliğine duyarlı hale getir */
+    width: 90%; 
+}
+
+.text-overlay h1 {
+    /* Font boyutu viewport genişliğine göre ayarlandı (VW) */
+    font-size: 8vw; /* Büyük ekranlarda 3rem'e, küçüklerde daha azına eşdeğer olabilir */
+    margin: 0;
+    animation: glow 2s ease-in-out infinite alternate;
+    /* Metin kırpma ve taşma ayarları */
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+}
+
+/* Parlama animasyonu (Daha Canlı Renkler) */
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #ff4d88, 0 0 20px #ff4d88;
+    }
+    to {
+        text-shadow: 0 0 30px #ff80b0, 0 0 60px #ff0088;
+    }
+}
+
+/* Mobil cihazlar için özel boyutlandırma (Opsiyonel ama önerilir) */
+@media (max-width: 600px) {
+    .text-overlay h1 {
+        font-size: 10vw; /* Mobil cihazlarda daha da büyük bir font */
+    }
+}
